@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نموذج عرض الخدمات - ناجز</title>
+<style>
+  :root{--g:#1b7f5c;--g-soft:#e8f4ee;--line:#e3e6e8;--mut:#6b7378;--txt:#16201c;--bad:#b3261e;--bad-soft:#fdecea}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#fff;color:var(--txt)}
+  .wrap{max-width:1400px;margin:0 auto;padding:24px 40px 60px}
+
+  .nav{display:flex;align-items:center;gap:26px;padding:10px 40px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.12);position:relative;z-index:2}
+  .logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#555}
+  .logo b{font-size:28px;font-weight:400;line-height:1;display:block}
+  .logo small{font-size:9px;color:#777;display:block;text-align:end}
+  .nav a.lnk{color:#2b2f2d;font-size:14px;text-decoration:none;white-space:nowrap}
+  .nav a.lnk.dd::after{content:"⌵";font-size:10px;margin-inline-start:6px;color:#666}
+  .nav .srch{color:#333}
+  .nav-end{margin-inline-start:auto;display:flex;align-items:center;gap:10px}
+  .user{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .user .av{background:var(--g);color:#fff;border-radius:5px;padding:6px 8px;display:flex;align-items:center;gap:6px}
+  .ibtn{position:relative;border:1px solid var(--line);border-radius:6px;width:36px;height:36px;display:grid;place-items:center;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .ibtn em{position:absolute;top:-9px;inset-inline-end:-4px;background:#f2b705;color:#222;font-style:normal;font-size:10px;border-radius:9px;padding:0 5px}
+  .titlebar{background:linear-gradient(90deg,#fff,#edf4f0);border-bottom:1px solid var(--line);padding:20px 40px}
+  .titlebar h1{margin:0;font-size:28px;font-weight:700}
+  .pcard{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+  .pcard-h{background:#f2f7f4;border-bottom:1px solid var(--line);padding:18px 28px;font-size:16px;font-weight:600}
+  .pcard-b{padding:24px 28px}
+  .alert{display:flex;align-items:center;gap:14px;background:#f1f6fb;border:1px solid #cddbe8;border-radius:8px;padding:14px 18px;font-size:13px;color:#3b4a56;margin-bottom:20px}
+  .alert i{flex:none;width:30px;height:30px;border:2px solid #2f6fb5;color:#2f6fb5;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+  .cols .section{margin-bottom:0;display:flex;flex-direction:column}
+  .more{margin-top:auto;border-top:1px solid var(--line);padding:12px;text-align:center}
+  .more button{font:inherit;font-weight:700;color:var(--g);background:none;border:0;cursor:pointer;padding:4px 16px}
+  .more button:hover{text-decoration:underline}
+  h1{font-size:28px;margin:0 0 4px}
+  .sub{color:var(--mut);font-size:14px;margin-bottom:16px}
+  @media(max-width:900px){.nav{flex-wrap:wrap;padding:10px 16px}.titlebar{padding:16px}.wrap{padding:16px}.pcard-b{padding:16px}}
+
+  /* لوحة التجربة (للعرض التوضيحي فقط) */
+  .demo{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:#fffbe6;border:1px dashed #d9b800;border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:13px}
+  .demo select{font:inherit;padding:4px 8px;border-radius:6px;border:1px solid var(--line)}
+
+  .stepper{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:20px}
+  .step{flex:1;text-align:center;font-size:12px;color:var(--mut)}
+  .step i{display:block;height:5px;border-radius:3px;background:#d5dad7;margin-bottom:6px}
+  .step.done i{background:#8cc7ad}.step.cur i{background:var(--g)}
+  .step.cur{color:var(--txt);font-weight:700}
+
+  .section{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:20px;overflow:hidden}
+  .sec-h{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+  .sec-h h2{margin:0;font-size:19px}
+  .count{background:var(--g-soft);color:var(--g);border-radius:12px;padding:1px 10px;font-size:13px;font-weight:700}
+  .sec-note{padding:10px 20px 0;color:var(--mut);font-size:13px}
+
+  .svc{display:flex;gap:16px;align-items:flex-start;padding:16px 20px;border-bottom:1px solid var(--line)}
+  .svc:last-child{border-bottom:0}
+  .ico{flex:none;width:38px;height:38px;border-radius:8px;background:var(--g-soft);color:var(--g);display:grid;place-items:center;font-size:18px}
+  .body{flex:1;min-width:0}
+  .body h3{margin:0 0 4px;font-size:16px}
+  .body p{margin:0 0 8px;color:var(--mut);font-size:13.5px;line-height:1.7}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{font-size:12px;border:1px solid var(--line);border-radius:12px;padding:2px 9px;color:#44504a;background:#fafbfa}
+  .chip.req{border-color:#e0b4b0;color:var(--bad);background:var(--bad-soft)}
+  .btn{flex:none;align-self:center;border:1.5px solid var(--g);color:var(--g);background:#fff;border-radius:8px;padding:8px 22px;font:inherit;font-weight:700;cursor:pointer}
+  .btn:hover{background:var(--g);color:#fff}
+
+  .svc.off .ico{background:#eceeed;color:#8a9390}
+  .svc.off h3{color:#59625e}
+  .reason{display:flex;gap:8px;background:#f3f4f4;border-radius:8px;padding:8px 12px;font-size:13px;color:#4a534f;line-height:1.7;margin-top:2px}
+  .reason b{color:var(--bad);white-space:nowrap}
+  .st{font-size:12px;font-weight:700;border-radius:10px;padding:1px 9px}
+  .st.review{background:#fff4d6;color:#8a5a00}.st.exec{background:#e3f0fb;color:#0b5394}.st.done{background:var(--g-soft);color:var(--g)}
+  .prev{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;color:#44504a}
+  .prev .warn{color:#8a5a00;background:#fff4d6;border-radius:8px;padding:1px 8px}
+  .prev a{color:var(--g);font-weight:700;text-decoration:none;margin-inline-start:auto}
+  .prev a:hover{text-decoration:underline}
+
+  .hist{margin-top:20px}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px 20px 6px}
+  .tile{font:inherit;text-align:start;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+  .tile b{display:block;font-size:22px}
+  .tile span{font-size:13px;color:var(--mut)}
+  .tile.act{border-color:var(--g);background:var(--g-soft)}
+  .fbar{margin:8px 20px 0;padding:8px 12px;background:#f3f4f4;border-radius:8px;font-size:13px;display:flex;gap:10px;align-items:center}
+  .fbar button{margin-inline-start:auto;font:inherit;font-size:12.5px;border:0;background:none;color:var(--g);font-weight:700;cursor:pointer}
+  .rq{display:flex;gap:24px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+  .rq:last-child{border-bottom:0}
+  .rq-main{flex:1;min-width:0}
+  .rq-main h4{margin:0 0 8px;font-size:15.5px}
+  .track{display:flex;gap:4px;width:340px;flex:none}
+  .tk{flex:1;text-align:center;font-size:12px;color:#9aa19e}
+  .tk i{display:block;height:5px;border-radius:3px;background:#dfe3e1;margin-bottom:6px}
+  .tk.on i{background:#8cc7ad}
+  .tk.cur{font-weight:700;color:var(--txt)}
+  .tk.cur.review i{background:#e0a100}.tk.cur.exec i{background:#2a7fd1}.tk.cur.done i{background:var(--g)}
+  .empty{padding:24px 20px;color:var(--mut);font-size:14px}
+  .vbar{display:flex;align-items:center;gap:10px;padding:12px 20px 0;font-size:13px;color:var(--mut)}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .seg button{font:inherit;font-size:13px;border:0;background:#fff;padding:6px 14px;cursor:pointer;color:#44504a}
+  .seg button.act{background:var(--g);color:#fff;font-weight:700}
+  .grp{border-bottom:1px solid var(--line)}
+  .grp:last-child{border-bottom:0}
+  .grp-h{width:100%;font:inherit;text-align:start;background:#fff;border:0;display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer}
+  .grp-h:hover{background:#f8faf9}
+  .grp-t{flex:1;min-width:0}
+  .grp-t h4{margin:0 0 8px;font-size:15.5px}
+  .grp-last{font-size:12.5px;color:var(--mut);white-space:nowrap}
+  .chev{flex:none;width:26px;height:26px;border-radius:50%;background:var(--g-soft);color:var(--g);display:grid;place-items:center;font-size:14px;transition:transform .15s}
+  .grp.open .chev{transform:rotate(180deg)}
+  .grp-b{display:none;margin:0 20px 16px;border-inline-start:3px solid var(--g-soft);padding-inline-start:16px}
+  .grp.open .grp-b{display:block}
+  .grp-b .rq{padding:14px 0;border-bottom:1px dashed var(--line)}
+  .grp-b .rq:last-child{border-bottom:0}
+  .tag-late{font-size:12px;font-weight:700;color:var(--bad);background:var(--bad-soft);border-radius:10px;padding:1px 9px}
+  .nth{display:inline-block;font-size:12px;font-weight:700;color:#44504a;background:#eef1ef;border-radius:6px;padding:1px 8px;margin-inline-end:8px}
+  .btn-det{flex:none;font:inherit;font-size:13px;font-weight:700;color:var(--g);background:#fff;border:1.5px solid var(--g);border-radius:8px;padding:6px 16px;cursor:pointer}
+  .btn-det:hover{background:var(--g);color:#fff}
+  .dt-sum{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:14px 0 4px}
+  .dt-sec{font-weight:700;font-size:15px;margin:18px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .dt-row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:8px 0;font-size:14px}
+  .dt-row>span:first-child{color:var(--mut)}
+  .dt-list{margin:0;padding-inline-start:18px;line-height:1.9}
+  .dt-file{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:6px;font-size:13.5px}
+  .dt-file b{background:#fdecea;color:var(--bad);font-size:11px;border-radius:4px;padding:2px 6px}
+  .dt-file small{color:var(--mut);margin-inline-start:auto}
+  .dt-note{background:#f3f4f4;border-radius:8px;padding:10px 14px;font-size:13.5px;color:#4a534f}
+  .dt-txt{background:#f8faf9;border:1px solid var(--line);border-radius:8px;padding:10px 12px;line-height:1.8}
+  dialog{border:0;border-radius:14px;padding:26px 30px;width:min(680px,94vw);max-height:92vh;color:var(--txt);box-shadow:0 10px 40px rgba(0,0,0,.25)}
+  dialog::backdrop{background:rgba(0,0,0,.45)}
+  .m-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .m-head h2{margin:0 0 6px;font-size:21px}
+  .m-sub{color:var(--mut);font-size:13px}
+  .m-x{border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:#555}
+  .m-desc{margin:14px 0;font-size:14px}
+  .m-info{background:#eaf4fd;border:1px solid #c9e0f5;border-radius:8px;padding:12px 16px;font-size:14px;margin-bottom:18px}
+  .m-warn{background:#fff4d6;border-radius:8px;padding:8px 14px;font-size:13px;color:#8a5a00;margin-bottom:14px}
+  .m-lbl{font-weight:700;font-size:15px;margin:16px 0 8px}
+  .m-lbl small{display:block;font-weight:400;color:var(--mut);font-size:12.5px;margin-top:2px}
+  .chks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .chk{display:flex;gap:10px;align-items:center;border:1px solid #cfd5d2;border-radius:8px;padding:12px 14px;cursor:pointer;font-size:14px}
+  .chk input{width:18px;height:18px;accent-color:var(--g)}
+  .fbox{border:2px dashed #cfd5d2;background:#f6f8f7;border-radius:8px;padding:18px}
+  .m-txt{width:100%;min-height:90px;font:inherit;border:1px solid #cfd5d2;border-radius:8px;padding:10px;resize:vertical}
+  .m-err{color:var(--bad);font-size:13px;margin-top:12px;min-height:0}
+  .m-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+  .m-foot button{font:inherit;font-weight:700;border-radius:8px;padding:10px 26px;cursor:pointer}
+  .m-cancel{background:#fff;border:1px solid #cfd5d2;color:var(--txt)}
+  .m-send{background:var(--g);border:1px solid var(--g);color:#fff}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;padding:12px 22px;border-radius:10px;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.2);z-index:10}
+  @media(max-width:640px){.chks{grid-template-columns:1fr}}
+  .sla{margin-top:8px;font-size:13px;color:#0b5394;background:#e3f0fb;border-radius:8px;padding:5px 10px;display:inline-block}
+  .sla.late{color:var(--bad);background:var(--bad-soft);font-weight:700;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+  .btn-late{font:inherit;font-size:12.5px;font-weight:700;color:#fff;background:var(--bad);border:0;border-radius:6px;padding:4px 14px;cursor:pointer}
+  .btn-late:hover{background:#8f1d17}
+  @media(max-width:900px){.cols{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}.rq{flex-direction:column;align-items:stretch;gap:12px}.track{width:auto}}
+  @media(max-width:640px){.svc{flex-direction:column}.btn{align-self:stretch}.stepper{overflow-x:auto}.step{min-width:70px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#">
+    <svg width="48" height="40" viewBox="0 0 48 40" aria-hidden="true"><path d="M3 16 L16 30 L45 4" stroke="#1b7f5c" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 8 L40 2" stroke="#b79a2b" stroke-width="4" stroke-linecap="round"/></svg>
+    <span><b>ناجز</b><small>أفراد | Individuals</small></span>
+  </a>
+  <a class="lnk" href="#">لوحة المعلومات</a>
+  <a class="lnk" href="#">الخدمات الإلكترونية</a>
+  <a class="lnk dd" href="#">دليل المرخصين</a>
+  <a class="lnk dd" href="#">تواصل معنا</a>
+  <a class="srch" href="#" aria-label="بحث"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
+  <div class="nav-end">
+    <div class="user"><span class="av"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-6 7-6s7 2 7 6"/></svg>⌵</span><span>مرحباً / موسى</span></div>
+    <div class="ibtn"><em>267</em><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="2"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg></div>
+    <div class="ibtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d33" stroke-width="2" stroke-linecap="round"><path d="M10 4H5v16h5M21 12H9M17 8l4 4-4 4"/></svg></div>
+  </div>
+</header>
+
+<div class="titlebar"><h1>طلب التنفيذ <span id="reqNo">#401024800743337</span></h1></div>
+
+<div class="wrap">
+ <div class="pcard">
+  <div class="pcard-h">تقديم خدمة على طلب التنفيذ</div>
+  <div class="pcard-b">
+  <div class="alert"><i>i</i><span>عزيزي المستفيد، بإمكانك متابعة الطلبات المقدمة من قسم «طلباتي المقدمة» أسفل الصفحة.</span></div>
+
+  <div class="cols">
+    <section class="section">
+      <div class="sec-h"><h2>الخدمات المتاحة الآن</h2><span class="count" id="cOn"></span></div>
+      <div class="sec-note">الخدمات التي يمكنك تقديمها على هذا الطلب في مرحلته الحالية.</div>
+      <div id="on"></div>
+      <div class="more" id="onMore"></div>
+    </section>
+
+    <section class="section">
+      <div class="sec-h"><h2>خدمات غير متاحة حالياً</h2><span class="count" id="cOff" style="background:#eceeed;color:#59625e"></span></div>
+      <div class="sec-note">هذه الخدمات لا يمكن تقديمها الآن، مع بيان السبب. ستظهر ضمن المتاحة تلقائياً عند تحقق شروطها.</div>
+      <div id="off"></div>
+      <div class="more" id="offMore"></div>
+    </section>
+  </div>
+
+  <section class="section hist" id="hist">
+    <div class="sec-h"><h2>طلباتي المقدمة</h2><span class="count" id="cHist"></span></div>
+    <div class="sec-note">جميع الطلبات التي قدمتها على هذا الطلب، الأحدث أولاً. إذا قدمت الخدمة أكثر من مرة يظهر كل طلب بشكل مستقل برقمه وحالته.</div>
+    <div class="tiles" id="tiles"></div>
+    <div class="vbar" id="vbar"></div>
+    <div id="fbar"></div>
+    <div id="hlist"></div>
+  </section>
+  </div>
+ </div>
+</div>
+
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const STAGES = ["القيد","أمر التنفيذ","التبليغ","المهلة","التنفيذ الجبري","الحجز","الإيداع","التوزيع والصرف","الانتهاء"];
+
+// [الصفة, الاسم, الشرح, من مرحلة, إلى مرحلة, شرط التوفر, مرفقات(none|opt|req), نص مفتوح, آلي]
+const S = [
+ ["creditor","إصدار / تمديد قرار منع المنفذ ضده من السفر","يصل طلبك إلى قاضي التنفيذ لإصدار قرار منع المنفذ ضده من السفر أو تمديده.",4,7,"تتاح بعد بدء التنفيذ الجبري وقبل انتهاء الطلب.","none",false,true],
+ ["creditor","استكمال طلب التنفيذ","تقديم ما نقص من بيانات أو مستندات لاستكمال قيد الطلب.",0,0,"تتاح في مرحلة القيد فقط عند وجود نقص في بيانات الطلب.","opt",true,false],
+ ["creditor","الاعتراض على إنهاء طلب التنفيذ","الاعتراض على قرار إنهاء الطلب مع بيان أسباب الاعتراض.",8,8,"تتاح بعد إنهاء الطلب فقط.","req",true,false],
+ ["creditor","التظلم من عدم القيد","التظلم من رفض قيد طلب التنفيذ وطلب إعادة النظر فيه.",0,0,"تتاح في مرحلة القيد عند رفض قيد الطلب.","opt",true,false],
+ ["creditor","تتبع أموال المنفذ ضده","يتتبع مقدم خدمة مرخص أموال المنفذ ضده بناءً على طلبك ويودع تقريره.",4,7,"تتاح بعد بدء التنفيذ الجبري وقبل انتهاء الطلب.","opt",true,false],
+ ["creditor","خدمات التظلم","التظلم من الأوامر والقرارات المتعلقة بإجراءات التنفيذ.",1,8,"تتاح بعد صدور أمر التنفيذ.","req",true,false],
+ ["creditor","طلب إصدار فاتورة إعلان","إصدار فاتورة رسوم الإعلان لتبليغ المنفذ ضده.",1,2,"تتاح قبل اكتمال التبليغ.","none",false,true],
+ ["creditor","طلب إصدار / تمديد حكم حبس","طلب إصدار حكم حبس بحق المنفذ ضده أو تمديده.",4,7,"تتاح بعد بدء التنفيذ الجبري وقبل انتهاء الطلب.","opt",true,false],
+ ["creditor","طلب إنهاء السند التنفيذي","إنهاء السند التنفيذي بسبب الصلح أو التنازل أو غيره.",1,7,"تتاح بعد صدور أمر التنفيذ وقبل الانتهاء.","none",false,true],
+ ["creditor","طلب تعديل مبلغ المطالبة","تعديل المبلغ المتبقي المطالب به في الطلب.",1,7,"تتاح بعد صدور أمر التنفيذ وقبل الانتهاء.","none",false,true],
+ ["creditor","طلب إعادة تفعيل الطلب بعد انتهاء مدة الإمهال","إعادة تفعيل الطلب بعد انتهاء المدة التي مُنحت للمنفذ ضده.",4,8,"تتاح بعد انتهاء مدة الإمهال.","opt",false,false],
+ ["creditor","طلب إمهال - تأجيل السند التنفيذي","منح المنفذ ضده مهلة محددة تُوقف خلالها الأوامر الصادرة عليه.",1,7,"تتاح بعد صدور أمر التنفيذ وقبل الانتهاء.","none",false,true],
+ ["creditor","طلب خدمة حضانة","تقديم طلب متعلق بتنفيذ أحكام الحضانة.",1,7,"تتاح بعد صدور أمر التنفيذ وقبل الانتهاء.","none",false,true],
+ ["creditor","طلب خدمة زيارة","تقديم طلب متعلق بتنفيذ أحكام الزيارة.",1,7,"تتاح بعد صدور أمر التنفيذ وقبل الانتهاء.","none",false,true],
+
+ ["debtor","الإفصاح عن الأموال","الإفصاح عن أموالك للتنفيذ عليها لسداد المبلغ المطلوب.",3,7,"تتاح من مرحلة المهلة وقبل الانتهاء.","req",true,true],
+ ["debtor","إمهال - تأجيل السند التنفيذي","طلب منحك مهلة محددة لسداد المبلغ.",2,3,"تتاح بعد التبليغ وخلال المهلة فقط.","none",false,true],
+ ["debtor","تنفيذ الاستقطاع","السداد عن طريق استقطاع جزء من الراتب أو الدخل.",4,7,"تتاح بعد بدء التنفيذ الجبري وقبل الانتهاء.","none",false,true],
+ ["debtor","خدمات التظلم","التظلم من الأوامر والقرارات المتعلقة بإجراءات التنفيذ.",1,8,"تتاح بعد صدور أمر التنفيذ.","req",true,false],
+ ["debtor","رفع قرار منع المنفذ ضده من السفر","طلب رفع قرار منع السفر الصادر بحقك.",4,7,"تتاح عند وجود قرار منع من السفر ساري.","opt",false,false],
+ ["debtor","طلب إثبات سداد","إثبات سداد المبلغ كلياً أو جزئياً خارج النظام.",1,7,"تتاح بعد صدور أمر التنفيذ وقبل الانتهاء.","opt",false,false],
+ ["debtor","طلب تحويل مبلغ محجوز","تحويل مبلغ محجوز من حساباتك لسداد المطالبة.",5,7,"تتاح بعد وجود مبلغ محجوز عليك.","none",false,true],
+ ["debtor","طلب رفع الحبس","طلب رفع الحبس الصادر بحقك.",4,7,"تتاح عند وجود حكم حبس ساري.","req",false,false],
+ ["debtor","طلب رفع قرار الممثل النظامي","طلب رفع قرار صادر بحق الممثل النظامي للمنشأة.",4,7,"تتاح عند وجود قرار بحق الممثل النظامي.","opt",false,false],
+ ["debtor","طلب وقف التنفيذ بموجب حكم أو قرار","طلب وقف إجراءات التنفيذ استناداً إلى حكم أو قرار قضائي.",1,7,"تتاح بعد صدور أمر التنفيذ وقبل الانتهاء.","req",false,false],
+].map(([role,title,desc,min,max,when,att,txt,auto])=>({role,title,desc,min,max,when,att,txt,auto}));
+
+// بيانات تجريبية: [الصفة, اسم الخدمة, رقم الطلب, التاريخ, الحالة]
+const ST = {review:"قيد المراجعة",exec:"قيد التنفيذ",done:"تم التنفيذ"};
+const STEPS = ["review","exec","done"];
+const REQ = [
+ ["creditor","إصدار / تمديد قرار منع المنفذ ضده من السفر","SR-240118","2026-10-02","done"],
+ ["creditor","إصدار / تمديد قرار منع المنفذ ضده من السفر","SR-241907","2026-12-10","review"],
+ ["creditor","تتبع أموال المنفذ ضده","SR-241322","2026-12-03","exec"],
+ ["creditor","طلب تعديل مبلغ المطالبة","SR-239870","2026-09-20","done"],
+ ["creditor","طلب تعديل مبلغ المطالبة","SR-240955","2026-11-01","done"],
+ ["creditor","خدمات التظلم","SR-241702","2026-12-09","exec"],
+ ["creditor","خدمات التظلم","SR-240612","2026-11-10","done"],
+ ["creditor","خدمات التظلم","SR-240988","2026-11-24","done"],
+ ["creditor","طلب إصدار فاتورة إعلان","SR-238411","2026-08-12","done"],
+ ["debtor","الإفصاح عن الأموال","SR-241455","2026-11-20","done"],
+ ["debtor","طلب إثبات سداد","SR-240301","2026-10-05","done"],
+ ["debtor","طلب إثبات سداد","SR-241866","2026-12-08","exec"],
+ ["debtor","رفع قرار منع المنفذ ضده من السفر","SR-241950","2026-12-11","review"]
+].map(([role,title,id,date,status])=>({role,title,id,date,status,key:role+"|"+title}))
+ .sort((a,b)=>a.date.localeCompare(b.date));
+function indexReq(){
+  REQ.sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
+  const c = {};
+  REQ.forEach(r=>{r.n = c[r.key] = (c[r.key]||0)+1;});
+  REQ.forEach(r=>{r.total = c[r.key];});
+  REQ.reverse();
+}
+indexReq();
+
+let fStatus = "all", fKey = null;
+const LIMIT = 4;
+const open = {on:false, off:false};
+function toggleMore(k){ open[k] = !open[k]; render(); }
+function moreBtn(k, total){
+  if(total<=LIMIT) return "";
+  return `<button onclick="toggleMore('${k}')">${open[k] ? "عرض أقل" : "عرض المزيد ("+(total-LIMIT)+")"}</button>`;
+}
+const fmt = d => new Date(d).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn",{day:"numeric",month:"long",year:"numeric"});
+const times = n => n===1 ? "مرة واحدة" : n===2 ? "مرتين" : n+" مرات";
+
+const $ = id => document.getElementById(id);
+// قيم ثابتة للعرض: صفة المستفيد ومرحلة الطلب (الحجز)
+const ROLE = "creditor", STAGE = 5;
+
+const ATT = {none:"بدون مرفقات",opt:"مرفقات اختيارية",req:"مرفقات إجبارية"};
+
+// مدة رد الموظف بأيام العمل (قيم تقديرية للعرض، الافتراضي 3)
+const SLA = {
+ "استكمال طلب التنفيذ":2,"تنشيط طلب تنفيذ محفوظ لعدم المراجعة":2,"طلب إعادة تفعيل الطلب بعد انتهاء مدة الإمهال":2,"طلب إثبات سداد":2,
+ "تتبع أموال المنفذ ضده":5,"خدمات التظلم":5,"طلب إصدار غرامة مالية":5,"طلب إصدار / تمديد حكم حبس":5,"طلب إلغاء أو تخفيض غرامة مالية":5,"طلبات أخرى":5
+};
+const workDays = n => n===1 ? "يوم عمل واحد" : n===2 ? "يومي عمل" : n+(n>10?" يوم عمل":" أيام عمل");
+
+function chips(s){
+  return `<div class="chips">
+    <span class="chip ${s.att==='req'?'req':''}">${ATT[s.att]}</span>
+    ${s.txt?'<span class="chip">يتطلب وصفاً نصياً</span>':''}
+    <span class="chip">${s.auto?'تنفيذ فوري':'مدة الرد: '+workDays(SLA[s.title]||3)}</span>
+  </div>`;
+}
+
+const FORMS = {
+  "تتبع أموال المنفذ ضده": {
+    checksLabel:"القرائن",
+    checks:["نشاط تجاري ظاهر لا يقابله مال محجوز","أموال باسم قريب أو تابع","تحويلات إلى الخارج","بيع أصول بعد نشوء الدين"],
+    fileLabel:"مستند يؤيد القرائن", fileReq:true,
+    extra:"أطلب إسناد التتبع إلى مقدم خدمة آخر إذا لم يُودع التقرير في أجله"
+  }
+};
+const REQ_NO = "401024800743337";
+const dlg = $("dlg");
+let cur = null, curFileReq = false;
+
+function openReq(i){
+  const s = cur = S[i], f = FORMS[s.title];
+  const showFile = f ? true : s.att!=="none";
+  curFileReq = f ? f.fileReq : s.att==="req";
+  const opens = REQ.filter(r=>r.key===s.role+"|"+s.title && r.status!=="done").length;
+  const info = s.auto ? "يُنفَّذ الطلب فوراً بعد الإرسال." : "تبت فيه الإدارة المختصة خلال "+workDays(SLA[s.title]||3)+".";
+  dlg.innerHTML = `
+    <div class="m-head">
+      <div><h2>${s.title}</h2><div class="m-sub">تحت طلب التنفيذ ${REQ_NO}</div></div>
+      <button class="m-x" onclick="dlg.close()" aria-label="إغلاق">×</button>
+    </div>
+    <p class="m-desc">${s.desc}</p>
+    <div class="m-info">${info}</div>
+    ${opens?`<div class="m-warn">لديك ${opens===1?"طلب":opens+" طلبات"} لم ينتهِ بعد على هذه الخدمة، وسيُسجَّل هذا الطلب مستقلاً عنه.</div>`:""}
+    ${f?`<div class="m-lbl">${f.checksLabel}</div>
+      <div class="chks">${f.checks.map(c=>`<label class="chk"><input type="checkbox">${c}</label>`).join("")}</div>`:""}
+    ${s.txt&&!f?`<div class="m-lbl">وصف الطلب<small>إلزامي</small></div><textarea class="m-txt" id="mTxt"></textarea>`:""}
+    ${showFile?`<div class="m-lbl">${f?f.fileLabel:"المرفقات"}<small>${curFileReq?"إلزامي":"اختياري"}</small></div>
+      <div class="fbox"><input type="file" id="mFile"></div>`:""}
+    ${f&&f.extra?`<label class="chk" style="margin-top:16px"><input type="checkbox" id="mExtra">${f.extra}</label>`:""}
+    <div class="m-err" id="mErr"></div>
+    <div class="m-foot">
+      <button class="m-cancel" onclick="dlg.close()">إلغاء</button>
+      <button class="m-send" onclick="submitReq()">إرسال</button>
+    </div>`;
+  dlg.showModal();
+}
+
+function submitReq(){
+  const s = cur, f = FORMS[s.title], err = [];
+  if(f && !dlg.querySelector(".chks input:checked")) err.push("اختر قرينة واحدة على الأقل.");
+  if(s.txt && !f && !$("mTxt").value.trim()) err.push("اكتب وصف الطلب.");
+  if(curFileReq && !$("mFile").files.length) err.push("أرفق المستند المطلوب.");
+  if(err.length){ $("mErr").innerHTML = err.join("<br>"); return; }
+
+  const d = {
+    checks: [...dlg.querySelectorAll(".chks input:checked")].map(i=>i.parentElement.textContent.trim()),
+    extra: !!($("mExtra") && $("mExtra").checked),
+    text: $("mTxt") ? $("mTxt").value.trim() : "",
+    files: $("mFile") ? [...$("mFile").files].map(x=>({name:x.name,size:Math.max(1,Math.round(x.size/1024))+" KB"})) : []
+  };
+  REQ.push({role:s.role,title:s.title,id:"SR-"+(250000+REQ.length),date:"2026-12-13",status:"review",key:s.role+"|"+s.title,d});
+  indexReq();
+  dlg.close();
+  fKey = null; fStatus = "all";
+  render();
+  const t = $("toast");
+  t.textContent = "تم إرسال طلبك بنجاح وهو الآن قيد المراجعة";
+  t.hidden = false;
+  setTimeout(()=>{ t.hidden = true; }, 3500);
+  $("hist").scrollIntoView({behavior:"smooth"});
+}
+
+function prevBlock(s){
+  const rs = REQ.filter(r=>r.key===s.role+"|"+s.title);
+  if(!rs.length) return "";
+  const open = rs.filter(r=>r.status!=="done").length;
+  return `<div class="prev">
+    <span>قدّمتها ${times(rs.length)} · آخر طلب: <span class="st ${rs[0].status}">${ST[rs[0].status]}</span></span>
+    ${open?`<span class="warn">لديك ${open===1?"طلب":open+" طلبات"} لم ينتهِ بعد على هذه الخدمة</span>`:""}
+    <a href="#hist" onclick="showSvc('${s.role}|${s.title}')">عرض طلباتي</a>
+  </div>`;
+}
+
+// تاريخ ثابت للعرض التجريبي فقط، والعطلة الجمعة والسبت
+const TODAY = new Date(2026, 11, 13);
+function workDaysSince(s){
+  const [y,m,d] = s.split("-");
+  const c = new Date(+y, m-1, +d);
+  let n = 0;
+  while(c < TODAY){ c.setDate(c.getDate()+1); if(c.getDay()!==5 && c.getDay()!==6) n++; }
+  return n;
+}
+
+function slaLine(r){
+  const s = S.find(x=>x.role+"|"+x.title===r.key);
+  if(r.status==="done" || !s || s.auto) return "";
+  const sla = SLA[s.title]||3, el = workDaysSince(r.date), left = sla-el;
+  const since = el===0 ? "قُدّم اليوم" : "قُدّم منذ "+workDays(el);
+  if(left>0) return `<div class="sla">${since} · متبقي ${workDays(left)} للرد</div>`;
+  if(left===0) return `<div class="sla">${since} · آخر يوم لرد الموظف هو اليوم</div>`;
+  return `<div class="sla late"><span>${since} · تأخر الموظف في الرد (المدة المحددة ${workDays(sla)})</span><button class="btn-late" onclick="alert('فتح نموذج التظلم من تأخر الرد على: ${r.title}')">تقديم تظلم / اعتراض</button></div>`;
+}
+
+function isLate(r){
+  const s = S.find(x=>x.role+"|"+x.title===r.key);
+  return r.status!=="done" && !!s && !s.auto && workDaysSince(r.date) > (SLA[s.title]||3);
+}
+
+let view = "grouped";
+const openG = {};
+function setView(v){ view = v; renderHist(); }
+function toggleG(k){
+  const cur = k in openG ? openG[k] : null;
+  const g = REQ.filter(r=>r.key===k);
+  const def = !!fKey || g.some(r=>r.status!=="done");
+  openG[k] = !(cur===null ? def : cur);
+  renderHist();
+}
+
+function reqRow(r, grouped){
+  const idx = STEPS.indexOf(r.status);
+  return `<div class="rq">
+    <div class="rq-main">
+      ${grouped?"":`<h4>${r.title}</h4>`}
+      <div class="chips">
+        ${grouped?`<span class="nth">الطلب ${r.n} من ${r.total}</span>`:""}
+        <span class="chip">${fmt(r.date)}</span>
+        ${!grouped&&r.total>1?`<span class="chip">المرة ${r.n} من ${r.total}</span>`:""}
+      </div>
+      ${slaLine(r)}
+    </div>
+    <div class="track">${STEPS.map((k,i)=>`<div class="tk ${i<=idx?"on":""} ${i===idx?"cur "+k:""}"><i></i>${ST[k]}</div>`).join("")}</div>
+    <button class="btn-det" onclick="openDet('${r.id}')">تفاصيل</button>
+  </div>`;
+}
+
+function groupedHtml(rows){
+  const groups = new Map();
+  rows.forEach(r=>{ if(!groups.has(r.key)) groups.set(r.key, []); groups.get(r.key).push(r); });
+  return [...groups].map(([k,g])=>{
+    const all = REQ.filter(r=>r.key===k);
+    const def = !!fKey || all.some(r=>r.status!=="done");
+    const isOpen = k in openG ? openG[k] : def;
+    const pills = STEPS.map(s=>[s,g.filter(r=>r.status===s).length]).filter(p=>p[1])
+      .map(([s,n])=>`<span class="st ${s}">${n} ${ST[s]}</span>`).join("");
+    const late = g.some(isLate) ? `<span class="tag-late">تأخر الرد</span>` : "";
+    return `<div class="grp ${isOpen?"open":""}">
+      <button class="grp-h" onclick="toggleG('${k}')">
+        <div class="grp-t"><h4>${g[0].title}</h4>
+          <div class="chips"><span class="chip">قُدّمت ${times(all.length)}</span>${pills}${late}</div>
+        </div>
+        <span class="grp-last">آخر طلب: ${fmt(g[0].date)}</span>
+        <span class="chev">▾</span>
+      </button>
+      <div class="grp-b">${g.map(r=>reqRow(r,true)).join("")}</div>
+    </div>`;
+  }).join("");
+}
+
+function mockDetails(r){
+  const s = S.find(x=>x.role+"|"+x.title===r.key), f = FORMS[r.title];
+  const d = {checks:[], extra:false, text:"", files:[]};
+  if(f){
+    d.checks = f.checks.slice(0, 2 + r.n % 2);
+    d.extra = r.n % 2 === 0;
+    d.files = [{name:"مستند-يؤيد-القرائن.pdf", size:"412 KB"}];
+  } else if(s){
+    if(s.txt) d.text = "أرجو النظر في الطلب وإجراء اللازم نظاماً، وقد أرفقت ما يؤيده.";
+    if(s.att !== "none") d.files = [{name:"مرفق-داعم.pdf", size:"186 KB"}];
+  }
+  return d;
+}
+
+function openDet(id){
+  const r = REQ.find(x=>x.id===id);
+  const s = S.find(x=>x.role+"|"+x.title===r.key), f = FORMS[r.title];
+  const d = r.d || (r.d = mockDetails(r));
+  const idx = STEPS.indexOf(r.status);
+  const rows = [];
+  if(f){
+    rows.push(`<div class="dt-row"><span>${f.checksLabel}</span><ul class="dt-list">${d.checks.map(c=>`<li>${c}</li>`).join("")}</ul></div>`);
+    if(f.extra) rows.push(`<div class="dt-row"><span>إسناد التتبع</span><span>${d.extra?"نعم، طُلب إسناد التتبع إلى مقدم خدمة آخر عند عدم إيداع التقرير في أجله":"لم يُطلب"}</span></div>`);
+  } else if(s && s.txt){
+    rows.push(`<div class="dt-row"><span>وصف الطلب</span><div class="dt-txt">${d.text||"—"}</div></div>`);
+  }
+  const hasFiles = f || (s && s.att !== "none");
+  if(hasFiles){
+    rows.push(`<div class="dt-row"><span>${f?f.fileLabel:"المرفقات"}</span><div>${
+      d.files.length ? d.files.map(x=>`<div class="dt-file"><b>ملف</b>${x.name}<small>${x.size}</small></div>`).join("") : `<span>لم تُرفق مرفقات</span>`}</div></div>`);
+  }
+  dlg.innerHTML = `
+    <div class="m-head">
+      <div><h2>${r.title}</h2><div class="m-sub">تفاصيل الطلب · تحت طلب التنفيذ ${REQ_NO}</div></div>
+      <button class="m-x" onclick="dlg.close()" aria-label="إغلاق">×</button>
+    </div>
+    <div class="dt-sum">
+      <span class="st ${r.status}">${ST[r.status]}</span>
+      <span class="chip">تاريخ التقديم ${fmt(r.date)}</span>
+      ${r.total>1?`<span class="chip">المرة ${r.n} من ${r.total}</span>`:""}
+    </div>
+    ${slaLine(r)}
+    <div class="dt-sec">البيانات التي عبّأتها عند التقديم</div>
+    ${rows.join("") || `<div class="dt-note">هذه الخدمة لا تتطلب حقولاً أو مرفقات، فلم تُعبّأ بيانات إضافية عند التقديم.</div>`}
+    <div class="m-foot"><button class="m-cancel" onclick="dlg.close()">إغلاق</button></div>`;
+  dlg.showModal();
+}
+
+function showSvc(k){ fKey = k; fStatus = "all"; renderHist(); }
+function setStatus(k){ fStatus = k; renderHist(); }
+
+function renderHist(){
+  const role = ROLE;
+  const mine = REQ.filter(r=>r.role===role);
+  const base = fKey ? mine.filter(r=>r.key===fKey) : mine;
+  const rows = base.filter(r=>fStatus==="all"||r.status===fStatus);
+
+  $("cHist").textContent = mine.length;
+  const tiles = [["all","كل الطلبات"],...STEPS.map(k=>[k,ST[k]])];
+  $("tiles").innerHTML = tiles.map(([k,t])=>
+    `<button class="tile ${fStatus===k?"act":""}" onclick="setStatus('${k}')"><b>${base.filter(r=>k==="all"||r.status===k).length}</b><span>${t}</span></button>`).join("");
+
+  $("fbar").innerHTML = fKey
+    ? `<div class="fbar">طلبات خدمة: <b>${fKey.split("|")[1]}</b><button onclick="showSvc(null)">✕ عرض كل الطلبات</button></div>` : "";
+
+  $("vbar").innerHTML = `طريقة العرض:<span class="seg"><button class="${view==="grouped"?"act":""}" onclick="setView('grouped')">مجمّع حسب الخدمة</button><button class="${view==="flat"?"act":""}" onclick="setView('flat')">قائمة زمنية</button></span>`;
+
+  $("hlist").innerHTML = (view==="grouped" ? groupedHtml(rows) : rows.map(r=>reqRow(r,false)).join(""))
+    || `<div class="empty">لا توجد طلبات مطابقة.</div>`;
+}
+
+function render(){
+  const role = ROLE, st = STAGE;
+
+  const list = S.filter(s=>s.role===role);
+  const on = list.filter(s=>st>=s.min && st<=s.max);
+  const off = list.filter(s=>!(st>=s.min && st<=s.max));
+
+  $("cOn").textContent = on.length;
+  $("cOff").textContent = off.length;
+
+  $("on").innerHTML = (open.on ? on : on.slice(0,LIMIT)).map(s=>`
+    <div class="svc">
+      <div class="ico">◎</div>
+      <div class="body"><h3>${s.title}</h3><p>${s.desc}</p>${chips(s)}${prevBlock(s)}</div>
+      <button class="btn" onclick="openReq(${S.indexOf(s)})">${REQ.some(r=>r.key===s.role+"|"+s.title)?"تقديم طلب جديد":"تقديم"}</button>
+    </div>`).join("") || `<div class="svc"><div class="body"><p>لا توجد خدمات متاحة حالياً.</p></div></div>`;
+
+  $("off").innerHTML = (open.off ? off : off.slice(0,LIMIT)).map(s=>`
+    <div class="svc off">
+      <div class="ico">🔒</div>
+      <div class="body"><h3>${s.title}</h3><p>${s.desc}</p>
+        <div class="reason"><b>سبب عدم التوفر:</b><span>الطلب حالياً في مرحلة «${STAGES[st]}». ${s.when}</span></div>
+        ${prevBlock(s)}
+      </div>
+    </div>`).join("");
+
+  $("onMore").innerHTML = moreBtn("on", on.length);
+  $("offMore").innerHTML = moreBtn("off", off.length);
+  $("onMore").hidden = on.length<=LIMIT;
+  $("offMore").hidden = off.length<=LIMIT;
+
+  renderHist();
+}
+render();
+</script>
+</body>
+</html>
